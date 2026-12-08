@@ -9,8 +9,8 @@ import {
   next_renaissance_day, renaissance_after_month,
   gregorian_day_of_year, ordinal_to_gregorian,
   holidays_on, holiday_map, market_note, is_rest_day
-} from './mec.js?v=cl66';
-import { initSky } from './weather.js?v=cl66';
+} from './mec.js?v=cl67';
+import { initSky } from './weather.js?v=cl67';
 
 const HOLIDAY_ICONS = {
   1: '🌐',
@@ -114,10 +114,11 @@ function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   const meta = document.querySelector('meta[name="theme-color"]');
   meta?.setAttribute('content', t === 'light' ? '#f5f0e4' : '#0b0d1a');
-  localStorage.setItem('mec-theme', t);
+  try { localStorage.setItem('mec-theme', t); } catch {}
 }
 {
-  const saved = localStorage.getItem('mec-theme');
+  let saved = null;
+  try { saved = localStorage.getItem('mec-theme'); } catch {}
   // Aretoria indigo is the default; the pearl/dawn variant is one tap away.
   applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
 }
@@ -412,7 +413,7 @@ installBtn.addEventListener('click', async () => {
 
 /* ---------- Service worker ---------- */
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=cl66').then((reg) => {
+  navigator.serviceWorker.register('./sw.js?v=cl67').then((reg) => {
     reg.update().catch(() => {});
   }).catch(() => {});
   let refreshing = false;
