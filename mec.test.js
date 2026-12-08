@@ -1145,5 +1145,24 @@ console.log('\n=== ambient weather scene ===\n');
   assert('v66: old Drive files without a profile still load', JSON.stringify(S.validDoc({ format: 'captains-log', days: {} }).profile) === '{}');
   globalThis.localStorage = prev;
 }
+{
+  // v67: a browser that blocks storage (private mode, Lockdown Mode) or is out of space must still show the calendar.
+  const files = ['app.js', 'captains-log.js', 'profile.js', 'weather.js', 'scene.js', 'sync-ui.js', 'paste.js', 'tracker.js', 'mec.js'];
+  const bare = [];
+  for (const f of files) {
+    const src = readFileSync(new URL('./' + f, import.meta.url), 'utf8');
+    const stack = []; let line = 1, prev = '';
+    for (let i = 0; i < src.length; i++) {
+      const c = src[i];
+      if (c === '\n') { line++; continue; }
+      if (/\s/.test(c)) continue;
+      if (c === '{') { stack.push(/\btry$/.test(prev)); prev = ''; continue; }
+      if (c === '}') { stack.pop(); prev = ''; continue; }
+      if (/localStorage/.test(src.slice(i, i + 12)) && /[.\[]/.test(src[i + 12] || '') && !/\w/.test(src[i - 1] || '') && !stack.includes(true)) bare.push(`${f}:${line}`);
+      prev = (prev + c).slice(-8);
+    }
+  }
+  assert('v67: every localStorage use in served code sits inside a try', bare.length === 0, bare.join(','));
+}
 console.log(`\n=== Results: ${passed} passed, ${failed} failed ===\n`);
 if (failed > 0) process.exit(1);
