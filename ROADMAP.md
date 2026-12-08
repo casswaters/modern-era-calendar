@@ -4,7 +4,7 @@ Repo: casswaters/modern-era-calendar. Repo-only planning file. It is excluded fr
 Deploy = push to main; `.github/workflows/pages.yml` publishes main to gh-pages without this file. Do not push main to gh-pages by hand.
 Since v38 Captain's Log no longer carries a copy of Aretoria: its Aretoria card links to the standalone site (casswaters/aretoria, which keeps its own ROADMAP.md). Aretoria items live there.
 
-**Last updated:** Nov 26, 2026, 6:05 AM MT (morning report; no code changes since Nov 20, latest Pages deploys green, site returns 200)
+**Last updated:** Dec 8, 2026, 8:25 AM MT (v67: calendar and sky load even when the browser blocks storage)
 
 ## House rules
 - Aretoria: one ivory/gold/cosmic palette, no realm color-coding; rough art drafts approved by Cassidy before publishing; Irishnu is Cassidy (he/him), in armor.
@@ -17,6 +17,7 @@ Since v38 Captain's Log no longer carries a copy of Aretoria: its Aretoria card 
 
 - v64 (2026-10-28, 10:40 AM MT): Removed the suggestion text from the supplement notes boxes.
 - v65 (2026-11-11, 2:40 PM MT): Veterans Day now says banks closed in the US. Also fixed Good Friday (US banks open, US stock markets closed), Labor Day (Canada too), Columbus Day and Christmas. A test now checks every US Federal Reserve holiday is marked closed and no other holiday is.
+- v67 (2026-12-08, 8:25 AM MT): Fixed the blank calendar Cassidy saw on his iPhone (Dec 8, about 8:06 AM MT): no year, sky stuck on "Reading the sky...", empty Today card, no month grid. Cause: the calendar code read and saved the theme setting without a safety net, so if the browser refused storage (private mode, Lockdown Mode, or storage full) the whole calendar stopped. Those two steps now fail quietly and the calendar, Today card and sky keep loading. The Drive sync read of saved days got the same safety net. A test now fails if any served file uses storage outside a safety net. Live check on v67: normal load and blocked-storage load both show Year 250, today, weather and vista.
 - v66 (2026-11-15, 6:40 AM MT): Drive sync now backs up the Profile (birthday, checklist, home location, tracker targets, edited beliefs and cues). Cause: the life day count vanished because this phone's browser lost the saved birthday. If the browser loses them again, the next sync puts them back. Each setting keeps the newer edit.
 - v63 (2026-10-28, 11:00 AM MT; v62 first try kept the heading word and lost line breaks): Each supplement check in Inputs & Outputs has its own notes box for changes (like a doubled dose). Paste a note ticks each check marked with a check mark and puts the lines under it in that check's notes box, in checklist order. Replaces the single box from v61.
 - v61 (2026-10-28, 10:40 AM MT): Single Supplement notes box (replaced by v62).
