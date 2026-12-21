@@ -744,7 +744,7 @@ console.log('\n=== ambient weather scene ===\n');
   console.log('\n--- v38: Captain\'s Log profile (name, initials, enterprise names, birthday), local only ---');
   const src = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
   const OWNER = String.fromCharCode(67, 97, 115, 115, 105, 100, 121);
-  const served = ['./index.html', './app.js', './captains-log.js', './profile.js', './scene.js', './weather.js', './mec.js', './styles.css', './sw.js', './manifest.webmanifest', './aretoria.js', './aretoria/index.html', './tracker.js', './mec.test.js'];
+  const served = ['./index.html', './app.js', './captains-log.js', './profile.js', './scene.js', './weather.js', './mec.js', './styles.css', './sw.js', './manifest.webmanifest', './aretoria.js', './aretoria/index.html', './tracker.js', './mec.test.js', './check-boundaries.mjs'];
   const PERSONAL = new RegExp([OWNER, ['C', 'W'].join('') + ' Enterprises', '\\b' + ['An', 'am'].join('') + '\\b', ['Optimal', 'Amino'].join(''), '\\b' + ['A', 'G1'].join('') + '\\b', ['Psyl', 'lium'].join(''), ['Crea', 'tine 10g'].join(''), '6:20' + 'am'].join('|'), 'i'); // built at runtime so this file stays clean
   const hits = served.filter((f) => PERSONAL.test(src(f)));
   assert('no hard-coded personal name, initials or enterprise names in served files', hits.length === 0, hits.join(', '));
@@ -1103,7 +1103,7 @@ console.log('\n=== ambient weather scene ===\n');
   assert('v59: paste box has autocomplete off and empty placeholder and value', /autocomplete="off"/.test(ta) && /placeholder=""/.test(ta) && />\s*<\/textarea>$/.test(ta) && !/S\.C\.O\.R\.E/.test(ta));
   const body = (cl.match(/function pasteOpen\(open\) \{[\s\S]*?\n\}/) || [''])[0];
   assert('v59: pasteOpen clears value and placeholder on every open and close', /pasteText\.value = ''/.test(body) && /pasteText\.placeholder = ''/.test(body) && !/if \(!open\) \{ pasteText\.value/.test(body));
-  assert('v59: profile word fields opt out of form restore', (cl.match(/data-word="\$\{id\}" autocomplete="off"/g) || []).length === 2);
+  assert('v59: profile word fields opt out of form restore', (cl.match(/data-word="\$\{id\}" autocomplete="off"/g) || []).length === 1 && !/<input type="text" id="log-word-/.test(cl));
   assert('v59: no code writes words into the paste box', !/log-paste-text[^;]*words|pasteText\.(value|placeholder) = [^'"]/.test(cl));
 }
 
@@ -1233,7 +1233,17 @@ console.log('\n=== ambient weather scene ===\n');
   assert('search box and results live in the log header', /id="log-search"[^>]*placeholder="Search past days"/.test(html) && /id="log-search-results"/.test(html));
   assert('rhythm line and memory links exist and start hidden', /id="log-rhythm" hidden/.test(html) && /id="log-memory" hidden/.test(html) && /n >= 1/.test(cl));
   assert('Paste a note is the primary gold button', /class="btn xs primary" id="log-paste-btn"/.test(html) && /#log-paste-btn\.primary/.test(css));
-  assert('log actions sit on one row without touching hidden buttons', /\.log-head > \.log-actions \{ display: grid; grid-auto-flow: column;/.test(css) && !/\.log-actions \.btn[^{]*\{[^}]*display:/.test(css) && /\.btn\[hidden\], \.icon-btn\[hidden\] \{ display: none; \}/.test(css));
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
+  const horiz = (body) => [...body.matchAll(/(padding(?:-inline(?:-start|-end)?|-left|-right)?):\s*([^;]+);/g)].map((m) => { const v = m[2].trim().split(/\s+/); return m[1] === 'padding' ? v[Math.min(1, v.length - 1)] : v[0]; });
+  assert('boundary: log actions wrap by content, never an equal-column grid', !rules.some((r) => /log-actions/.test(r.sel) && /grid-auto-columns|grid-template-columns/.test(r.body)) && /\.log-actions \{ display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;/.test(css));
+  assert('boundary: .btn.xs keeps at least 8px side padding in every rule', rules.filter((r) => /\.btn\.xs\s*$/.test(r.sel)).every((r) => horiz(r.body).every((v) => /^\d/.test(v) && parseFloat(v) >= 8)));
+  assert('boundary: no .log-actions button squeezes its padding or width', !rules.some((r) => /log-actions/.test(r.sel) && /padding-inline:\s*[0-7]px|min-width:\s*0/.test(r.body)));
+  assert('boundary: month grid columns cannot outgrow the card', /\.month-grid \{[^}]*grid-template-columns: repeat\(10, minmax\(0, 1fr\)\)/.test(css));
+  assert('boundary: Profile fields stack full width, beliefs are textareas', /\.log-settings-grid \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/.test(css) && !/<input type="text" id="log-word-/.test(cl));
+  {
+    const bc = readFileSync(new URL('./check-boundaries.mjs', import.meta.url), 'utf8');
+    assert('boundary: check-boundaries.mjs covers 7 viewports, both themes, clean and seeded, and the five violation classes', ['360, 780', '375, 812', '390, 844', '768, 1024', '1024, 900', '1280, 900', '1440, 900'].every((v) => bc.includes('[' + v + ']')) && /THEMES = \['dark', 'light'\]/.test(bc) && /STATES = \['clean', 'seeded'\]/.test(bc) && ['page-overflow-x', 'element-overflow', 'text-clearance', 'child-outside-parent', 'sibling-overlap'].every((k) => bc.includes(k)));
+  }
   assert('desktop Aretoria card is compact and sticky, equal-height log row kept', /\.tri-portal \{ align-self: start; \}/.test(css) && /\.tri-portal \.portal-card \{ flex: 0 0 auto; position: sticky; top: 80px; \}/.test(css));
   assert('8-segment tracker progress bar beside the count', /class="trk-prog" data-prog/.test(cl) && /\.trk-prog i\.on \{ background: var\(--gold\)/.test(css));
   assert('desktop keys: arrows or brackets step days, t is Today, / focuses search', /ArrowLeft.*\['\]/.test(cl) || (/e\.key === '\['/.test(cl) && /e\.key === '\]'/.test(cl) && /searchIn\.focus\(\)/.test(cl)));

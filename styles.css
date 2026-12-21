@@ -366,7 +366,7 @@ button, input, select, textarea { font-family: inherit; }
 /* Cycle legend */
 .cycle-legend {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 4px;
   margin: 14px 0 8px;
   font-size: 0.6rem;
@@ -381,7 +381,7 @@ button, input, select, textarea { font-family: inherit; }
 /* Month grid, 3 rows by 10 */
 .month-grid {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 5px;
 }
 .day-cell {
@@ -447,7 +447,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 .day-cell .ghol-mark {
   position: absolute;
-  bottom: 2px; right: 2px;
+  bottom: 4px; right: 4px;
   font-size: clamp(0.5rem, 1.6vw, 0.72rem);
   line-height: 1;
   pointer-events: none;
@@ -816,7 +816,7 @@ button, input, select, textarea { font-family: inherit; }
 .trk-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trk-sub { flex: 0 1 auto; min-width: 0; font-size: .74rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trk-state { margin-left: auto; font-size: .7rem; color: var(--success); letter-spacing: .02em; }
-.trk-go { color: var(--text-muted); font-size: 1.05rem; line-height: 1; padding-left: 2px; transition: transform .15s; }
+.trk-go { display: inline-flex; align-items: center; justify-content: center; width: 1.2rem; height: 1.2rem; flex: 0 0 auto; color: var(--text-muted); font-size: 1.05rem; line-height: 1; transition: transform .15s; }
 /* v49: a row opens its entry fields in place */
 .trk-row.open .trk-go { transform: rotate(90deg); color: var(--gold); }
 .trk-row.open .trk-name { color: var(--gold); }
@@ -1006,7 +1006,7 @@ a.portal-link:focus-visible .portal-enter { outline: 2px solid var(--gold-bright
   .tri-cal .month-grid { gap: 5px; }
   .tri-cal .day-cell { aspect-ratio: auto; min-height: 58px; padding: 5px 2px; border-radius: 10px; }
   .tri-cal .day-cell .name, .tri-cal .day-cell .greg { line-height: 1.25; }
-  .tri-cal .day-cell .ghol-mark { font-size: .62rem; bottom: 1px; right: 1px; }
+  .tri-cal .day-cell .ghol-mark { font-size: .62rem; bottom: 4px; right: 4px; }
   .tri-cal .day-cell .mec-d { font-size: 1.08rem; }
   .tri-cal .day-cell .name, .tri-cal .day-cell .greg { font-size: .56rem; }
   .tri-cal .cycle-legend { font-size: .6rem; letter-spacing: .04em; }
@@ -1120,11 +1120,11 @@ a.portal-link:focus-visible .portal-enter { outline: 2px solid var(--gold-bright
 .log-home-status { grid-column: 1 / -1; margin: -2px 0 2px; font-size: .74rem; color: var(--text-muted); min-height: 1em; }
 .log-home-status:empty { display: none; }
 .log-settings-note { margin: 0 0 8px; font-size: .78rem; color: var(--text-muted); }
-.log-settings-grid { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
+.log-settings-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+.log-settings-grid input, .log-settings-grid textarea { margin-bottom: 6px; }
 .log-settings-grid label { margin: 0; font-size: .8rem; color: var(--text); }
 .log-settings-grid input, .log-settings-grid textarea { min-width: 0; min-height: 36px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg-deep) 62%, transparent); color: var(--text); font: inherit; }
 .log-settings-grid input:focus, .log-settings-grid textarea:focus { outline: none; border-color: var(--gold); }
-@media (max-width: 420px) { .log-settings-grid { grid-template-columns: 1fr; gap: 3px; } .log-settings-grid input, .log-settings-grid textarea { margin-bottom: 6px; } }
 .log-settings .log-settings-row { margin-top: 8px; justify-content: flex-end; }
 .log-words { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
 .log-words > summary { cursor: pointer; font-size: .8rem; color: var(--gold); padding: 4px 0; }
@@ -1328,8 +1328,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: var(--text-muted)
 }
 
 /* v70: log actions on one row; Paste a note is the primary gold action */
-.log-head > .log-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
-.log-head > .log-actions .btn.xs { padding-inline: 4px; white-space: nowrap; font-size: 0.76rem; min-width: 0; }
+.log-actions .btn.xs { flex: 0 1 auto; padding: 6px 12px; white-space: nowrap; }
 #log-paste-btn.primary, [data-theme="light"] #log-paste-btn.primary { background: #c4a672; border-color: #c4a672; color: #101828; font-weight: 600; }
 
 /* v70: gold dot for a day with a saved entry, top-right, clear of the holiday mark at the bottom */
@@ -1343,10 +1342,10 @@ input::placeholder, textarea::placeholder { opacity: 1; color: var(--text-muted)
 .log-search input::-webkit-search-cancel-button { filter: grayscale(1); }
 .log-search-results { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-ctl); overflow: hidden; }
 .log-search-results[hidden], .log-rhythm[hidden], .log-memory[hidden] { display: none; }
-.log-search-hit { display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; width: 100%; text-align: left; padding: 7px 10px; background: transparent; border: 0; border-bottom: 1px solid var(--border); color: var(--text); font: inherit; cursor: pointer; }
+.log-search-hit { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; width: 100%; text-align: left; padding: 7px 10px; background: transparent; border: 0; border-bottom: 1px solid var(--border); color: var(--text); font: inherit; cursor: pointer; }
 .log-search-hit:last-child { border-bottom: 0; }
 .log-search-hit:hover, .log-search-hit:focus-visible { background: var(--bg-deep); outline: none; }
-.log-search-date { font-family: var(--serif); font-weight: 600; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.log-search-date { min-width: 0; overflow-wrap: anywhere; font-family: var(--serif); font-weight: 600; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
 .log-search-mec { font-size: 0.7rem; color: var(--text-muted); align-self: center; }
 .log-search-snip { grid-column: 1 / -1; font-size: 0.76rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .log-search-none { margin: 0; padding: 8px 10px; font-size: 0.78rem; color: var(--text-muted); }
@@ -1374,11 +1373,15 @@ input::placeholder, textarea::placeholder { opacity: 1; color: var(--text-muted)
 .log-rhythm[hidden] { display: none; }
 @media (max-width: 480px) {
   .log-weekday { font-size: 1.12rem; }
-  .log-head > .log-actions { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .log-head > .log-actions > .btn { grid-column: span 2; }
-  .log-head > .log-actions > .btn.xs { font-size: 0.78rem; }
-  .log-head > .log-actions > #log-settings-btn { grid-column: 2 / span 2; }
-  .log-head > .log-actions > #log-sync-btn { grid-column: 4 / span 2; }
-  .log-search-hit { grid-template-columns: 1fr; }
+  .log-search-hit { grid-template-columns: minmax(0, 1fr); }
   .log-search-mec { justify-self: start; }
+}
+
+/* v71: phone month grid keeps its 10 columns inside the card with clear room around each date */
+@media (max-width: 420px) {
+  .month-grid { gap: 2px; }
+  .day-cell { aspect-ratio: auto; min-height: 58px; padding: 9px 0 16px; justify-content: flex-start; border-radius: 8px; }
+  .day-cell .greg { font-size: 0.44rem; }
+  .day-cell .name { font-size: 0.44rem; letter-spacing: 0.02em; }
+  .day-cell .ghol-mark { left: 0; right: 0; bottom: 3px; text-align: center; }
 }
