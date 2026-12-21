@@ -4,7 +4,7 @@ Repo: casswaters/modern-era-calendar. Repo-only planning file. It is excluded fr
 Deploy = push to main; `.github/workflows/pages.yml` publishes main to gh-pages without this file. Do not push main to gh-pages by hand.
 Since v38 Captain's Log no longer carries a copy of Aretoria: its Aretoria card links to the standalone site (casswaters/aretoria, which keeps its own ROADMAP.md). Aretoria items live there.
 
-**Last updated:** Dec 8, 2026, 8:13 AM MT (v67: calendar and sky load even when the browser blocks storage)
+**Last updated:** Dec 21, 2026, 3:24 PM MT (v68: restyle to the recent navy, paper and gold design)
 
 ## House rules
 - Aretoria: one ivory/gold/cosmic palette, no realm color-coding; rough art drafts approved by Cassidy before publishing; Irishnu is Cassidy (he/him), in armor.
@@ -15,6 +15,7 @@ Since v38 Captain's Log no longer carries a copy of Aretoria: its Aretoria card 
 
 ## Now
 
+- v68 (2026-12-21, 3:24 PM MT): Restyled the page to match Cassidy's recent design (Dec 21). Headings use Source Serif 4 and body text uses Inter. Dark mode is navy (#101828) and light mode is paper (#f8f8f8), with gold accents, thin 1px lines, and flat cards with no shadows or gradients. Light mode gold is a deeper #80643a so it stays easy to read. Review fixes before release: buttons marked hidden (Drive sign in, Paste a note Save, Install) were showing and are hidden again, with a test to catch it; on narrow phones under 390px the weather strip puts Use my location on its own line so St. George, UT shows in full. Live check on v68: iPhone 13 dark and light, 375px phone, and desktop dark and light all show Year 250, today, St. George weather and the vista, with no errors and no sideways scrolling.
 - v64 (2026-10-28, 10:40 AM MT): Removed the suggestion text from the supplement notes boxes.
 - v65 (2026-11-11, 2:40 PM MT): Veterans Day now says banks closed in the US. Also fixed Good Friday (US banks open, US stock markets closed), Labor Day (Canada too), Columbus Day and Christmas. A test now checks every US Federal Reserve holiday is marked closed and no other holiday is.
 - v67 (2026-12-08, 8:13 AM MT): Fixed the blank calendar Cassidy saw on his iPhone (Dec 8, about 8:06 AM MT): no year, sky stuck on "Reading the sky...", empty Today card, no month grid. Cause: the calendar code read and saved the theme setting without a safety net, so if the browser refused storage (private mode, Lockdown Mode, or storage full) the whole calendar stopped. Those two steps now fail quietly and the calendar, Today card and sky keep loading. The Drive sync read of saved days got the same safety net. A test now fails if any served file uses storage outside a safety net. Live check on v67: normal load and blocked-storage load both show Year 250, today, weather and vista.
