@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=cl69" />
+  <link rel="stylesheet" href="styles.css?v=cl70" />
 </head>
 <body>
   <div class="app">
@@ -106,11 +106,17 @@
               </div>
               <button class="icon-btn sm" id="log-next" type="button" aria-label="Next day">›</button>
             </div>
+            <div class="log-rhythm" id="log-rhythm" hidden></div>
+            <div class="log-memory" id="log-memory" hidden></div>
             <div class="log-actions">
               <button class="btn xs" id="log-today" type="button">Today</button>
               <button class="btn xs" id="log-copy" type="button" title="Copy this entry as plain text">Copy text</button>
-              <button class="btn xs" id="log-paste-btn" type="button" aria-expanded="false" aria-controls="log-paste" title="Fill this day from a note you paste">Paste a note</button>
+              <button class="btn xs primary" id="log-paste-btn" type="button" aria-expanded="false" aria-controls="log-paste" title="Fill this day from a note you paste">Paste a note</button>
               <button class="btn xs" id="log-settings-btn" type="button" aria-expanded="false" aria-controls="log-settings">Profile</button>
+            </div>
+            <div class="log-search">
+              <input type="search" id="log-search" placeholder="Search past days" aria-label="Search past days" autocomplete="off" spellcheck="false" />
+              <div class="log-search-results" id="log-search-results" role="list" hidden></div>
             </div>
             <div class="log-settings" id="log-settings" hidden>
               <p class="log-settings-note">All optional, kept only in this browser. Blank fields use neutral defaults.</p>
@@ -369,8 +375,8 @@
       <button class="tab" data-tab="today" type="button" id="tab-today"><span class="ti">⬤</span>Today</button>
     </nav>
   </div>
-  <script type="module" src="app.js?v=cl69"></script>
-  <script type="module" src="captains-log.js?v=cl69"></script>
-  <script type="module" src="scene.js?v=cl69"></script>
+  <script type="module" src="app.js?v=cl70"></script>
+  <script type="module" src="captains-log.js?v=cl70"></script>
+  <script type="module" src="scene.js?v=cl70"></script>
 </body>
 </html>

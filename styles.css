@@ -1320,3 +1320,65 @@ input::placeholder, textarea::placeholder { opacity: 1; color: var(--text-muted)
   .sky-btn { grid-area: btn; justify-self: end; min-height: 40px; }
   .sky-strip .sky-place { white-space: normal; overflow: visible; text-overflow: clip; }
 }
+
+/* v70: compact sticky Aretoria card on desktop (the log keeps its equal-height row) */
+@media (min-width: 1100px) {
+  .tri-portal { align-self: start; }
+  .tri-portal .portal-card { flex: 0 0 auto; position: sticky; top: 80px; }
+}
+
+/* v70: log actions on one row; Paste a note is the primary gold action */
+.log-head > .log-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.log-head > .log-actions .btn.xs { padding-inline: 4px; white-space: nowrap; font-size: 0.76rem; min-width: 0; }
+#log-paste-btn.primary, [data-theme="light"] #log-paste-btn.primary { background: #c4a672; border-color: #c4a672; color: #101828; font-weight: 600; }
+
+/* v70: gold dot for a day with a saved entry, top-right, clear of the holiday mark at the bottom */
+.day-cell .log-dot { position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); pointer-events: none; }
+
+/* v70: history search, rhythm line, memory links */
+.log-search { position: relative; margin-top: 8px; }
+.log-search input { width: 100%; height: 34px; padding: 4px 10px; border-radius: var(--radius-ctl); border: 1px solid var(--border); background: var(--bg-deep); color: var(--text); font: inherit; font-size: 0.82rem; }
+.log-search input::placeholder { color: var(--text-muted); }
+.log-search input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+.log-search input::-webkit-search-cancel-button { filter: grayscale(1); }
+.log-search-results { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-ctl); overflow: hidden; }
+.log-search-results[hidden], .log-rhythm[hidden], .log-memory[hidden] { display: none; }
+.log-search-hit { display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; width: 100%; text-align: left; padding: 7px 10px; background: transparent; border: 0; border-bottom: 1px solid var(--border); color: var(--text); font: inherit; cursor: pointer; }
+.log-search-hit:last-child { border-bottom: 0; }
+.log-search-hit:hover, .log-search-hit:focus-visible { background: var(--bg-deep); outline: none; }
+.log-search-date { font-family: var(--serif); font-weight: 600; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.log-search-mec { font-size: 0.7rem; color: var(--text-muted); align-self: center; }
+.log-search-snip { grid-column: 1 / -1; font-size: 0.76rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-search-none { margin: 0; padding: 8px 10px; font-size: 0.78rem; color: var(--text-muted); }
+.log-rhythm { margin-top: 5px; text-align: center; font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.log-memory { margin-top: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; }
+.log-memory-link { background: transparent; border: 0; border-bottom: 1px solid var(--border-strong); padding: 2px 0; font: inherit; font-size: 0.72rem; color: var(--text-muted); cursor: pointer; font-variant-numeric: tabular-nums; }
+.log-memory-link:hover, .log-memory-link:focus-visible { color: var(--gold); border-bottom-color: var(--gold); outline: none; }
+
+/* v70: 8-segment hairline tracker progress beside "N of 8" */
+.trk-prog { display: inline-flex; gap: 2px; align-items: center; margin-right: 6px; }
+.trk-prog i { display: block; width: 9px; height: 3px; border-radius: 1px; background: transparent; border: 1px solid var(--border-strong); box-sizing: border-box; }
+.trk-prog i.on { background: var(--gold); border-color: var(--gold); }
+
+.log-cue-note { font-style: normal; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .icon-btn, .tab, .day-cell, .trk-box, .trk-prog i, .log-search-hit, .log-memory-link {
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+}
+
+/* v70: phones keep the log date and each rhythm part on one line */
+.log-rhythm { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+.log-rhythm span { white-space: nowrap; }
+.log-rhythm[hidden] { display: none; }
+@media (max-width: 480px) {
+  .log-weekday { font-size: 1.12rem; }
+  .log-head > .log-actions { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .log-head > .log-actions > .btn { grid-column: span 2; }
+  .log-head > .log-actions > .btn.xs { font-size: 0.78rem; }
+  .log-head > .log-actions > #log-settings-btn { grid-column: 2 / span 2; }
+  .log-head > .log-actions > #log-sync-btn { grid-column: 4 / span 2; }
+  .log-search-hit { grid-template-columns: 1fr; }
+  .log-search-mec { justify-self: start; }
+}

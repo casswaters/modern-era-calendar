@@ -9,12 +9,12 @@
 import {
   format_gregorian, gregorian_day_of_year, is_leap,
   gregorian_to_mec, format_mec, add_gregorian_days
-} from './mec.js?v=cl69';
-import { readProfile, profileView, saveField, clearProfile, DEFAULTS, NAME_MAX, LABEL_MAX, TIME_MAX, SUPP_IDS, WORD_IDS, WORD_DEFAULTS, WORD_MAX, saveWord, resetWords, localProfile, takeProfile } from './profile.js?v=cl69';
-import { geocode_place, parse_home, HOME_KEY } from './weather.js?v=cl69';
-import { TRACKER, trackerStatus } from './tracker.js?v=cl69';
-import { parseNote, mergePlan, pasteDay } from './paste.js?v=cl69';
-import { DRIVE_CLIENT_ID } from './sync-config.js?v=cl69';
+} from './mec.js?v=cl70';
+import { readProfile, profileView, saveField, clearProfile, DEFAULTS, NAME_MAX, LABEL_MAX, TIME_MAX, SUPP_IDS, WORD_IDS, WORD_DEFAULTS, WORD_MAX, saveWord, resetWords, localProfile, takeProfile } from './profile.js?v=cl70';
+import { geocode_place, parse_home, HOME_KEY } from './weather.js?v=cl70';
+import { TRACKER, trackerStatus, hasEntry, searchDays, rhythmAverages, loggedOfLast7, oneYearAgo, oneCycleAgo, formatClock } from './tracker.js?v=cl70';
+import { parseNote, mergePlan, pasteDay } from './paste.js?v=cl70';
+import { DRIVE_CLIENT_ID } from './sync-config.js?v=cl70';
 
 const KEY_PREFIX = 'mec-log:';
 const OPEN_KEY = 'mec-log-open';
@@ -234,7 +234,7 @@ function buildForm() {
   form.innerHTML = SECTIONS.filter((s) => !s.inTracker).map(s => {
     const open = s.id in saved ? saved[s.id] : !!s.open;
     return `<details class="log-sec" data-sec="${s.id}"${open ? ' open' : ''}>` +
-      `<summary><span class="log-sec-title">${esc(s.title)}</span>${s.tracker ? `<span class="log-count" data-count="${s.id}"></span>` : ''}</summary>` + // v47: the tracker carries the day's only count
+      `<summary><span class="log-sec-title">${esc(s.title)}</span>${s.tracker ? `<span class="trk-prog" data-prog aria-hidden="true">${'<i></i>'.repeat(TRACKER.length)}</span>` : ''}${s.tracker ? `<span class="log-count" data-count="${s.id}"></span>` : ''}</summary>` + // v47: the tracker carries the day's only count
       `<div class="log-grid">${fieldsOf(s).map(fieldHtml).join('')}</div></details>`;
   }).join('');
   form.querySelectorAll('details.log-sec').forEach(d => {
@@ -284,6 +284,12 @@ function updateCounts(data) {
     el.setAttribute('aria-label', `${st.done} of ${st.total} done for this day`);
     el.classList.toggle('done', st.done === st.total);
   }
+  const prog = form.querySelector('[data-prog]');
+  if (prog) {
+    prog.querySelectorAll('i').forEach((seg, i) => seg.classList.toggle('on', i < st.done));
+    prog.classList.toggle('full', st.done === st.total);
+  }
+  renderRhythm();
 }
 
 let fullMeta = '';
@@ -324,6 +330,57 @@ function show(g) {
   renderHeader();
   fillForm();
   if (pastePanel && !pastePanel.hidden) { pasteReset(); pasteNote(); pastePreview(); } // v57: changing the day while pasting re-targets the preview; Save checks the day
+  renderRhythm();
+  renderMemory();
+}
+
+/* v70: saved days in this browser, read quietly (blocked storage gives none). */
+function savedDays() {
+  const map = new Map();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(KEY_PREFIX)) continue;
+      const iso = k.slice(KEY_PREFIX.length);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) continue;
+      try { const d = JSON.parse(localStorage.getItem(k)); if (hasEntry(d)) map.set(iso, d); } catch {}
+    }
+  } catch {}
+  return map;
+}
+
+/* v70: one quiet rhythm line under the date, only from real saved days. */
+function renderRhythm() {
+  const el = $('log-rhythm');
+  if (!el) return;
+  const iso = isoOf(current);
+  const days = savedDays();
+  const parts = [];
+  const n = loggedOfLast7(new Set(days.keys()), iso);
+  if (n >= 1) parts.push(`Logged ${n} of last 7 days`);
+  const avg = rhythmAverages(days, iso);
+  if (avg.wake) parts.push(`7d avg wake ${formatClock(avg.wake.mins)} (${avg.wake.n}d)`);
+  if (avg.bed) parts.push(`${avg.wake ? 'bed' : '7d avg bed'} ${formatClock(avg.bed.mins)} (${avg.bed.n}d)`);
+  el.innerHTML = parts.map((x) => `<span>${esc(x)}</span>`).join('');
+  el.hidden = !parts.length;
+}
+
+/* v70: quiet links back to a saved day one year or one cycle (10 days) earlier. */
+function renderMemory() {
+  const el = $('log-memory');
+  if (!el) return;
+  const days = savedDays();
+  const links = [];
+  const ya = oneYearAgo(current), ca = oneCycleAgo(current);
+  if (ya && days.has(isoOf(ya))) links.push({ g: ya, label: 'One year ago' });
+  if (days.has(isoOf(ca))) links.push({ g: ca, label: 'One cycle ago' });
+  el.innerHTML = links.map((l) => `<button type="button" class="log-memory-link" data-y="${l.g.year}" data-m="${l.g.month}" data-d="${l.g.day}">${l.label}: ${esc(format_gregorian(l.g.year, l.g.month, l.g.day))}</button>`).join('');
+  el.hidden = !links.length;
+}
+function jumpToDay(g) {
+  flush();
+  show(g);
+  document.dispatchEvent(new CustomEvent('mec:logjump', { detail: g }));
 }
 
 /* ---------- Save (debounced) ---------- */
@@ -422,6 +479,63 @@ $('log-prev').addEventListener('click', () => { flush(); show(add_gregorian_days
 $('log-next').addEventListener('click', () => { flush(); show(add_gregorian_days(current.year, current.month, current.day, 1)); });
 $('log-today').addEventListener('click', () => { flush(); if (!pastePanel.hidden) pasteOpen(false); show(todayG()); });
 document.addEventListener('mec:dayselect', (e) => { flush(); show(e.detail); });
+$('log-memory').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-y]');
+  if (b) jumpToDay({ year: +b.dataset.y, month: +b.dataset.m, day: +b.dataset.d });
+});
+
+/* v70: history search over saved days in this browser. Nothing leaves the page. */
+const searchIn = $('log-search'), searchOut = $('log-search-results');
+let searchTimer = null;
+function searchClose(clear) {
+  clearTimeout(searchTimer);
+  if (clear) searchIn.value = '';
+  searchOut.hidden = true;
+  searchOut.innerHTML = '';
+}
+function searchRun() {
+  const q = searchIn.value.trim();
+  if (!q) { searchClose(false); return; }
+  const hits = searchDays(savedDays(), q);
+  const short = (iso) => { const [y, m, d] = iso.split('-').map(Number); try { return format_mec(gregorian_to_mec(y, m, d)).split(' · ').slice(0, 2).join(' · '); } catch { return ''; } };
+  const long = (iso) => { const [y, m, d] = iso.split('-').map(Number); return format_gregorian(y, m, d); };
+  searchOut.innerHTML = hits.length
+    ? hits.map((h) => `<button type="button" class="log-search-hit" role="listitem" data-iso="${h.iso}"><span class="log-search-date">${esc(long(h.iso))}</span><span class="log-search-mec">${esc(short(h.iso))}</span><span class="log-search-snip">${esc(h.snippet)}</span></button>`).join('')
+    : '<p class="log-search-none">No saved days match</p>';
+  searchOut.hidden = false;
+}
+searchIn.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(searchRun, 120); });
+searchIn.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); searchClose(true); searchIn.blur(); } });
+searchOut.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-iso]');
+  if (!b) return;
+  const [y, m, d] = b.dataset.iso.split('-').map(Number);
+  searchClose(true);
+  jumpToDay({ year: y, month: m, day: d });
+  if (!matchMedia('(min-width: 1100px)').matches) $('captains-log').scrollIntoView({ block: 'start' });
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.log-search')) searchClose(false); });
+
+/* v70: desktop keys, only on the Calendar panel and never while typing. */
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target;
+  const typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  if (e.key === 'Escape') {
+    if (typing && t !== searchIn) return;
+    if (!searchOut.hidden || searchIn.value) { searchClose(true); return; }
+    for (const [panel, btn] of [['log-paste', 'log-paste-btn'], ['log-settings', 'log-settings-btn'], ['log-sync', 'log-sync-btn']]) {
+      const el = $(panel);
+      if (el && !el.hidden) { el.hidden = true; $(btn)?.setAttribute('aria-expanded', 'false'); }
+    }
+    return;
+  }
+  if (typing || !document.getElementById('panel-calendar').classList.contains('active')) return;
+  if (e.key === 'ArrowLeft' || e.key === '[') { e.preventDefault(); $('log-prev').click(); }
+  else if (e.key === 'ArrowRight' || e.key === ']') { e.preventDefault(); $('log-next').click(); }
+  else if (e.key === 't' || e.key === 'T') { e.preventDefault(); $('log-today').click(); }
+  else if (e.key === '/') { e.preventDefault(); searchIn.focus(); }
+});
 
 $('log-copy').addEventListener('click', async () => {
   const txt = asText();
@@ -643,7 +757,7 @@ renderHome();
 
 /* ---------- Private Drive sync (v55): loaded only when sync-config.js holds a client ID ---------- */
 if (DRIVE_CLIENT_ID) {
-  import('./sync-ui.js?v=cl69').then((m) => m.start({
+  import('./sync-ui.js?v=cl70').then((m) => m.start({
     clientId: DRIVE_CLIENT_ID,
     localDoc() {
       const e = edits(), days = {};
@@ -670,6 +784,7 @@ if (DRIVE_CLIENT_ID) {
       }
       try { localStorage.setItem(EDITS_KEY, JSON.stringify(e)); } catch {}
       if (isos.includes(isoOf(current)) && !timer) fillForm();
+      if (isos.length) { try { window.dispatchEvent(new CustomEvent('mec-log-saved', { detail: {} })); } catch {} renderRhythm(); renderMemory(); }
       takeProfile(doc.profile || {}, profKeys);
       if (profKeys.length) window.dispatchEvent(new StorageEvent('storage', { key: null }));
     }

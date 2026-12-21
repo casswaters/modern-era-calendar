@@ -9,8 +9,9 @@ import {
   next_renaissance_day, renaissance_after_month,
   gregorian_day_of_year, ordinal_to_gregorian,
   holidays_on, holiday_map, market_note, is_rest_day
-} from './mec.js?v=cl69';
-import { initSky } from './weather.js?v=cl69';
+} from './mec.js?v=cl70';
+import { initSky } from './weather.js?v=cl70';
+import { hasEntry } from './tracker.js?v=cl70';
 
 const HOLIDAY_ICONS = {
   1: '🌐',
@@ -254,14 +255,19 @@ function renderMonth() {
     const mark = ghols.length
       ? `<span class="ghol-mark" title="${ghols.map(h => h.origin ? `${h.name} (${h.origin})` : h.name).join(', ')}">${GHOLIDAY_ICONS[ghols[0].id] || '•'}</span>`
       : '';
+    const iso = `${g.year}-${String(g.month).padStart(2, '0')}-${String(g.day).padStart(2, '0')}`;
+    let logged = false;
+    try { logged = hasEntry(JSON.parse(localStorage.getItem('mec-log:' + iso) || 'null')); } catch {}
+    if (logged) cell.classList.add('logged');
     cell.innerHTML =
+      (logged ? '<span class="log-dot" aria-hidden="true"></span>' : '') +
       `<span class="mec-d">${slot.day}</span>` +
       `<span class="name">${shortName}</span>` +
       `<span class="greg">${g.month}/${g.day}</span>` +
       mark;
     const gholTitle = ghols.length ? ' · ' + ghols.map(h => h.origin ? `${h.name} (${h.origin})` : h.name).join(', ') : '';
     const restTitle = slot.name === 'Centiday' ? ' (rest day)' : '';
-    cell.title = `${MONTH_NAMES[month - 1]} ${slot.day} · ${slot.name}${restTitle} · Cycle ${slot.cycle} · ${format_gregorian(g.year, g.month, g.day)}${gholTitle}`;
+    cell.title = `${MONTH_NAMES[month - 1]} ${slot.day} · ${slot.name}${restTitle} · Cycle ${slot.cycle} · ${format_gregorian(g.year, g.month, g.day)}${gholTitle}${logged ? ' · saved entry' : ''}`;
     cell.addEventListener('click', () => {
       grid.querySelectorAll('.day-cell.selected').forEach(c => c.classList.remove('selected'));
       cell.classList.add('selected');
@@ -270,6 +276,7 @@ function renderMonth() {
       // Let the Captain's Log follow the selected day (no date math here).
       document.dispatchEvent(new CustomEvent('mec:dayselect', { detail: { year: g.year, month: g.month, day: g.day } }));
     });
+    cell.dataset.iso = iso;
     grid.appendChild(cell);
   }
 
@@ -290,6 +297,29 @@ function renderMonth() {
     wrap.innerHTML = '';
   }
 }
+
+function refreshLoggedDots() {
+  document.querySelectorAll('#month-grid .day-cell').forEach((cell) => {
+    let logged = false;
+    try { logged = hasEntry(JSON.parse(localStorage.getItem('mec-log:' + cell.dataset.iso) || 'null')); } catch {}
+    const dot = cell.querySelector('.log-dot');
+    if (logged && !dot) cell.insertAdjacentHTML('afterbegin', '<span class="log-dot" aria-hidden="true"></span>');
+    if (!logged && dot) dot.remove();
+    cell.classList.toggle('logged', logged);
+    cell.title = cell.title.replace(/ · saved entry$/, '') + (logged ? ' · saved entry' : '');
+  });
+}
+document.addEventListener('mec:logjump', (e) => {
+  const g = e.detail;
+  try {
+    const rec = gregorian_to_mec(g.year, g.month, g.day);
+    viewYear = g.year; viewMonth = rec.mec_month; renderMonth();
+  } catch {}
+  const iso = `${g.year}-${String(g.month).padStart(2, '0')}-${String(g.day).padStart(2, '0')}`;
+  document.querySelector(`#month-grid .day-cell[data-iso="${iso}"]`)?.classList.add('selected');
+});
+window.addEventListener('mec-log-saved', refreshLoggedDots);
+window.addEventListener('storage', refreshLoggedDots);
 
 function shiftMonth(delta) {
   viewMonth += delta;
@@ -413,7 +443,7 @@ installBtn.addEventListener('click', async () => {
 
 /* ---------- Service worker ---------- */
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=cl69').then((reg) => {
+  navigator.serviceWorker.register('./sw.js?v=cl70').then((reg) => {
     reg.update().catch(() => {});
   }).catch(() => {});
   let refreshing = false;
