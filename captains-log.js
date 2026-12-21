@@ -9,12 +9,12 @@
 import {
   format_gregorian, gregorian_day_of_year, is_leap,
   gregorian_to_mec, format_mec, add_gregorian_days
-} from './mec.js?v=cl70';
-import { readProfile, profileView, saveField, clearProfile, DEFAULTS, NAME_MAX, LABEL_MAX, TIME_MAX, SUPP_IDS, WORD_IDS, WORD_DEFAULTS, WORD_MAX, saveWord, resetWords, localProfile, takeProfile } from './profile.js?v=cl70';
-import { geocode_place, parse_home, HOME_KEY } from './weather.js?v=cl70';
-import { TRACKER, trackerStatus, hasEntry, searchDays, rhythmAverages, loggedOfLast7, oneYearAgo, oneCycleAgo, formatClock } from './tracker.js?v=cl70';
-import { parseNote, mergePlan, pasteDay } from './paste.js?v=cl70';
-import { DRIVE_CLIENT_ID } from './sync-config.js?v=cl70';
+} from './mec.js?v=cl71';
+import { readProfile, profileView, saveField, clearProfile, DEFAULTS, NAME_MAX, LABEL_MAX, TIME_MAX, SUPP_IDS, WORD_IDS, WORD_DEFAULTS, WORD_MAX, saveWord, resetWords, localProfile, takeProfile } from './profile.js?v=cl71';
+import { geocode_place, parse_home, HOME_KEY } from './weather.js?v=cl71';
+import { TRACKER, trackerStatus, hasEntry, searchDays, rhythmAverages, loggedOfLast7, oneYearAgo, oneCycleAgo, formatClock } from './tracker.js?v=cl71';
+import { parseNote, mergePlan, pasteDay } from './paste.js?v=cl71';
+import { DRIVE_CLIENT_ID } from './sync-config.js?v=cl71';
 
 const KEY_PREFIX = 'mec-log:';
 const OPEN_KEY = 'mec-log-open';
@@ -638,11 +638,10 @@ function renderProfile() {
 }
 function buildWordFields() {
   const qs = SECTIONS.find((s) => s.id === 'gratitude').fields;
-  const row = (id, label, multi) => `<label for="log-word-${id}">${esc(label)}</label>` + (multi
-    ? `<textarea id="log-word-${id}" data-word="${id}" autocomplete="off" rows="${id === 'g1' ? 4 : 2}" maxlength="${WORD_MAX * 3 + 2}"></textarea>`
-    : `<input type="text" id="log-word-${id}" data-word="${id}" autocomplete="off" maxlength="${WORD_MAX}" />`);
+  const row = (id, label) => `<label for="log-word-${id}">${esc(label)}</label>` +
+    `<textarea id="log-word-${id}" data-word="${id}" autocomplete="off" rows="${id === 'g1' ? 4 : 2}" maxlength="${id.startsWith('b') ? WORD_MAX : WORD_MAX * 3 + 2}"></textarea>`;
   $('log-words-grid').innerHTML = row('b1', 'Header belief 1') + row('b2', 'Header belief 2') +
-    qs.map((f) => row(f.id, labelOf(f), true)).join('');
+    qs.map((f) => row(f.id, labelOf(f))).join('');
   $('log-words-grid').querySelectorAll('[data-word]').forEach((el) => {
     el.placeholder = el.dataset.word.startsWith('b') ? 'No line' : 'No cue';
     el.addEventListener('input', () => { saveWord(el.dataset.word, el.value); renderProfile(); });
@@ -757,7 +756,7 @@ renderHome();
 
 /* ---------- Private Drive sync (v55): loaded only when sync-config.js holds a client ID ---------- */
 if (DRIVE_CLIENT_ID) {
-  import('./sync-ui.js?v=cl70').then((m) => m.start({
+  import('./sync-ui.js?v=cl71').then((m) => m.start({
     clientId: DRIVE_CLIENT_ID,
     localDoc() {
       const e = edits(), days = {};
