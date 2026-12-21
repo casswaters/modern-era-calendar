@@ -1181,6 +1181,16 @@ console.log('\n=== ambient weather scene ===\n');
   assert('no em dashes or tildes in index.html or styles.css', !/[\u2014~]/.test(html) && !/[\u2014~]/.test(css));
   assert('theme-color meta matches the navy ground', /<meta name="theme-color" content="#101828" \/>/.test(html));
 }
+{
+  console.log('\n--- v69: no descriptor under the Enter Aretoria button ---');
+  const src = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
+  const html = src('./index.html'), css = src('./styles.css');
+  const card = (html.match(/<a class="portal-card portal-link"[\s\S]*?<\/a>/) || [''])[0];
+  assert('Aretoria card keeps the Enter Aretoria button linking to casswaters.github.io/aretoria', /href="https:\/\/casswaters\.github\.io\/aretoria\/"/.test(card) && /class="btn primary portal-enter">Enter Aretoria<\/span>/.test(card));
+  assert('descriptor "Opens casswaters.github.io/aretoria" is gone from the card', card.length > 0 && !/portal-note|Opens casswaters/i.test(html));
+  assert('unused descriptor style removed', !/portal-note/.test(css));
+}
+
 
 console.log(`\n=== Results: ${passed} passed, ${failed} failed ===\n`);
 if (failed > 0) process.exit(1);
