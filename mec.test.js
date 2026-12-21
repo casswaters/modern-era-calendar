@@ -1192,5 +1192,63 @@ console.log('\n=== ambient weather scene ===\n');
 }
 
 
+{
+  console.log('\n--- v70: saved-day dots, history search, rhythm line, memory links, layout ---');
+  const T = await import('./tracker.js?v=t70');
+  const src = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
+  const html = src('./index.html'), css = src('./styles.css'), app = src('./app.js'), cl = src('./captains-log.js');
+  assert('saved day: text, checks and hand ticks count; blanks and empty objects do not', T.hasEntry({ notes: 'Walked' }) && T.hasEntry({ s1: true }) && T.hasEntry({ trk_care: true }) && !T.hasEntry({}) && !T.hasEntry({ notes: '   ', s1: false, trk_care: false }) && !T.hasEntry(null));
+  const days = [
+    ['2026-12-01', { notes: 'Morning walk by the river, then reading.' }],
+    ['2026-12-10', { g1: 'Quiet morning', notes: 'A walk downtown' }],
+    ['2026-12-15', { notes: 'No exercise' }],
+    ['2026-12-18', { notes: '' }],
+    ['2026-12-20', { ate: 'WALK and soup' }],
+    ['mec-log-edits', { notes: 'walk' }]
+  ];
+  const hits = T.searchDays(days, 'walk');
+  assert('search: case-insensitive, newest first, skips blank days and non-day keys', hits.map((h) => h.iso).join() === '2026-12-20,2026-12-10,2026-12-01', hits.map((h) => h.iso).join());
+  assert('search: snippet holds the matched text', /walk/i.test(hits[2].snippet) && hits[0].snippet.startsWith('WALK'), JSON.stringify(hits));
+  assert('search: empty query gives nothing, no match gives nothing, at most 8 results', T.searchDays(days, '  ').length === 0 && T.searchDays(days, 'zebra').length === 0 && T.searchDays(Array.from({ length: 12 }, (_, i) => [`2026-11-${String(i + 1).padStart(2, '0')}`, { notes: 'walk' }]), 'walk').length === 8);
+  assert('time parsing: clear times only', T.parseClock('6:30') === 390 && T.parseClock('6:30 AM') === 390 && T.parseClock('0630') === 390 && T.parseClock('18:45') === 1125 && T.parseClock('10:30 pm') === 1350 && T.parseClock('12:15 AM') === 15 && T.parseClock('7pm') === 1140 && T.parseClock('later') === null && T.parseClock('') === null && T.parseClock('25:00') === null && T.parseClock(undefined) === null);
+  assert('clock format is 12-hour with AM/PM', T.formatClock(375) === '6:15 AM' && T.formatClock(1350) === '10:30 PM' && T.formatClock(1470) === '12:30 AM' && T.formatClock(720) === '12:00 PM');
+  const wk = new Map([
+    ['2026-12-21', { wake: '6:00', bed: '10:00 PM' }],
+    ['2026-12-20', { wake: '6:30 AM', bed: '12:30 AM' }],
+    ['2026-12-19', { wake: '6:15', bed: 'sometime' }],
+    ['2026-12-18', { wake: 'early' }],
+    ['2026-12-10', { wake: '9:00' }]
+  ]);
+  const av = T.rhythmAverages(wk, '2026-12-21');
+  assert('7-day wake average uses only real parseable days inside the window', av.wake && av.wake.n === 3 && T.formatClock(av.wake.mins) === '6:15 AM', JSON.stringify(av));
+  assert('bed average counts a time after midnight as late, and hides under 3 real days', av.bed === null && (() => { const m = new Map(wk); m.set('2026-12-18', { bed: '11:00 PM' }); const b = T.rhythmAverages(m, '2026-12-21').bed; return b && b.n === 3 && T.formatClock(b.mins) === '11:10 PM'; })());
+  assert('averages hidden with no data at all', T.rhythmAverages(new Map(), '2026-12-21').wake === null && T.rhythmAverages(new Map(), '2026-12-21').bed === null);
+  const saved = new Set(['2026-12-21', '2026-12-19', '2026-12-15', '2026-12-14']);
+  assert('gentle momentum counts saved days in the 7 ending on the viewed day', T.loggedOfLast7(saved, '2026-12-21') === 3 && T.loggedOfLast7(saved, '2026-12-18') === 2 && T.loggedOfLast7(new Set(), '2026-12-21') === 0);
+  const iso = (g) => g && T.isoOfG(g);
+  assert('one year ago keeps the same Gregorian date and skips Feb 29 before a non-leap year', iso(T.oneYearAgo({ year: 2026, month: 12, day: 21 })) === '2025-12-21' && T.oneYearAgo({ year: 2024, month: 2, day: 29 }) === null && iso(T.oneYearAgo({ year: 2025, month: 2, day: 29 })) === '2024-02-29' && T.oneYearAgo({ year: 2100, month: 2, day: 29 }) === null);
+  assert('one cycle ago is 10 days earlier, across month and year ends', iso(T.oneCycleAgo({ year: 2026, month: 12, day: 21 })) === '2026-12-11' && iso(T.oneCycleAgo({ year: 2026, month: 1, day: 5 })) === '2025-12-26' && iso(T.oneCycleAgo({ year: 2024, month: 3, day: 5 })) === '2024-02-24');
+  assert('calendar cells carry their date and a gold dot when the day is saved', /cell\.dataset\.iso = iso;/.test(app) && /log-dot/.test(app) && /hasEntry\(JSON\.parse\(localStorage\.getItem\('mec-log:' \+ iso\)/.test(app) && /\.day-cell \.log-dot \{ position: absolute; top: 4px; right: 4px;/.test(css));
+  assert('dots refresh after a save and after Drive sync changes days', /addEventListener\('mec-log-saved', refreshLoggedDots\)/.test(app) && /if \(isos\.length\) \{ try \{ window\.dispatchEvent\(new CustomEvent\('mec-log-saved'/.test(cl));
+  assert('search box and results live in the log header', /id="log-search"[^>]*placeholder="Search past days"/.test(html) && /id="log-search-results"/.test(html));
+  assert('rhythm line and memory links exist and start hidden', /id="log-rhythm" hidden/.test(html) && /id="log-memory" hidden/.test(html) && /n >= 1/.test(cl));
+  assert('Paste a note is the primary gold button', /class="btn xs primary" id="log-paste-btn"/.test(html) && /#log-paste-btn\.primary/.test(css));
+  assert('log actions sit on one row without touching hidden buttons', /\.log-head > \.log-actions \{ display: grid; grid-auto-flow: column;/.test(css) && !/\.log-actions \.btn[^{]*\{[^}]*display:/.test(css) && /\.btn\[hidden\], \.icon-btn\[hidden\] \{ display: none; \}/.test(css));
+  assert('desktop Aretoria card is compact and sticky, equal-height log row kept', /\.tri-portal \{ align-self: start; \}/.test(css) && /\.tri-portal \.portal-card \{ flex: 0 0 auto; position: sticky; top: 80px; \}/.test(css));
+  assert('8-segment tracker progress bar beside the count', /class="trk-prog" data-prog/.test(cl) && /\.trk-prog i\.on \{ background: var\(--gold\)/.test(css));
+  assert('desktop keys: arrows or brackets step days, t is Today, / focuses search', /ArrowLeft.*\['\]/.test(cl) || (/e\.key === '\['/.test(cl) && /e\.key === '\]'/.test(cl) && /searchIn\.focus\(\)/.test(cl)));
+  assert('cue notes are not slanted', /\.log-cue-note \{ font-style: normal; \}/.test(css));
+  assert('150ms transitions turn off for reduced motion', /@media \(prefers-reduced-motion: no-preference\) \{\n  \.btn, \.icon-btn, \.tab, \.day-cell, \.trk-box[^}]*150ms ease/.test(css));
+  {
+    const src = readFileSync(new URL('./captains-log.js', import.meta.url), 'utf8');
+    const decl = src.indexOf('let searchTimer = null;'), fn = src.indexOf('function searchClose(clear) {');
+    const body = src.slice(fn, src.indexOf('\n}', fn));
+    assert('history search: closing cancels a pending search, declared first', decl >= 0 && decl < fn && /^\s*clearTimeout\(searchTimer\);/m.test(body));
+    assert('history search: an outside click always closes, even before results show', src.includes("document.addEventListener('click', (e) => { if (!e.target.closest('.log-search')) searchClose(false); });"));
+  }
+  assert('v70 copy has no em dashes or tildes', ![html, css, app, cl, src('./tracker.js')].some((f) => /[\u2014~]/.test(f)));
+}
+
+
 console.log(`\n=== Results: ${passed} passed, ${failed} failed ===\n`);
 if (failed > 0) process.exit(1);
