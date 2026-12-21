@@ -1,40 +1,47 @@
-/* Captain’s Log — Aretoria Almanac theme
-   Ivory / gold / pearl on a dark indigo void, with soft nebula + temple light. */
+/* Captain’s Log: editorial style.
+   Navy / paper / gold, Source Serif 4 and Inter, 1px hairlines, no shadows or gradients. */
 :root {
-  --bg: #0b0d1a;            /* indigo void */
-  --bg-deep: #070814;
-  --bg-elev: #12152a;
-  --bg-card: rgba(22, 25, 48, 0.78);
-  --bg-card-solid: #161930;
-  --border: rgba(214, 184, 120, 0.16);
-  --border-strong: rgba(214, 184, 120, 0.34);
-  --text: #f3ecdc;          /* ivory */
-  --text-muted: #b3ad9f;
-  --pearl: #e9e4f2;
-  --gold: #d9b56a;
-  --gold-bright: #f1d58e;
-  --gold-deep: #a9823c;
-  --accent: #e2c27c;        /* gold accent */
-  --accent-2: #b9a6e8;      /* lavender pearl */
-  --accent-soft: rgba(226, 194, 124, 0.12);
-  --today: #a9dcff;         /* moon-pearl blue */
-  --today-bg: rgba(169, 220, 255, 0.13);
-  --centiday: #f0cd78;      /* rest-day gold */
-  --centiday-bg: rgba(240, 205, 120, 0.10);
-  --holiday: #f2b8cf;       /* Renaissance: rose-pearl */
-  --holiday-bg: rgba(242, 184, 207, 0.10);
-  --ghol: #eba878;          /* Gregorian holidays: warm amber-copper */
+  --bg: #101828;
+  --bg-deep: #0b111d;
+  --bg-elev: #172238;
+  --bg-card: #172238;
+  --bg-card-solid: #172238;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.26);
+  --text: #ffffff;
+  --text-body: #d3d9e4;
+  --text-secondary: #c3cad7;
+  --text-muted: #aeb7c7;
+  --pearl: #d3d9e4;
+  --gold: #c4a672;
+  --gold-bright: #c4a672;
+  --gold-hover: #d4b886;
+  --gold-deep: #8f7340;
+  --accent: #c4a672;
+  --accent-soft: rgba(196, 166, 114, 0.12);
+  --on-gold: #101828;
+  --btn-line: rgba(255, 255, 255, 0.32);
+  --bar: #0b111d;
+  --today: #8fc1ee;
+  --today-bg: rgba(143, 193, 238, 0.14);
+  --centiday: #e3c68f;
+  --centiday-bg: rgba(196, 166, 114, 0.16);
+  --holiday: #e7a9c2;
+  --holiday-bg: rgba(231, 169, 194, 0.10);
+  --ghol: #eba878;
   --ghol-bg: rgba(235, 168, 120, 0.11);
   --success: #8fd8b0;
   --danger: #f29a9a;
-  --radius: 16px;
-  --shadow: 0 10px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 210, 0.04);
-  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
-  --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --display: "Cinzel", "Trajan Pro", "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --radius: 8px;
+  --radius-ctl: 6px;
+  --shadow: none;
+  --ring: 0 0 0 1px rgba(196, 166, 114, 0.35);
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --display: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --thread: linear-gradient(90deg, transparent, rgba(217,181,106,.15) 12%, var(--gold) 50%, rgba(217,181,106,.15) 88%, transparent);
-  /* Realm colours — used only as tiny dots */
+  --thread: var(--border);
+  /* Realm colours, used only as tiny dots */
   --realm-root: #c8463d;
   --realm-sacral: #e8893a;
   --realm-solar: #ecc94b;
@@ -45,33 +52,40 @@
   color-scheme: dark;
 }
 
-/* Dawn / pearl light variant */
+/* Paper light variant */
 [data-theme="light"] {
-  --bg: #f5f0e4;
-  --bg-deep: #ece4d2;
-  --bg-elev: #fffaf0;
-  --bg-card: rgba(255, 251, 242, 0.86);
-  --bg-card-solid: #fffbf2;
-  --border: rgba(150, 115, 50, 0.20);
-  --border-strong: rgba(150, 115, 50, 0.40);
-  --text: #2a2338;
-  --text-muted: #6d6476;
-  --pearl: #3b3350;
-  --gold: #a87b2a;
-  --gold-bright: #8d6416;
-  --gold-deep: #7a5512;
-  --accent: #9a6d1c;
-  --accent-2: #6d5aa8;
-  --accent-soft: rgba(154, 109, 28, 0.10);
-  --today: #2f6fa8;
-  --today-bg: rgba(47, 111, 168, 0.10);
-  --centiday: #9a6a10;
-  --centiday-bg: rgba(200, 150, 40, 0.12);
-  --holiday: #b04677;
-  --holiday-bg: rgba(176, 70, 119, 0.08);
-  --ghol: #b55a1e;
-  --ghol-bg: rgba(181, 90, 30, 0.08);
-  --shadow: 0 8px 28px rgba(80, 60, 20, 0.10), inset 0 1px 0 rgba(255,255,255,.6);
+  --bg: #f8f8f8;
+  --bg-deep: #f1f2f4;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-solid: #ffffff;
+  --border: #e2e4e9;
+  --border-strong: #c9cdd6;
+  --text: #101828;
+  --text-body: #344054;
+  --text-secondary: #344054;
+  --text-muted: #5d6779;
+  --pearl: #344054;
+  --gold: #80643a;
+  --gold-bright: #80643a;
+  --gold-hover: #785f33;
+  --gold-deep: #785f33;
+  --accent: #80643a;
+  --accent-soft: rgba(143, 115, 64, 0.10);
+  --on-gold: #101828;
+  --btn-line: #101828;
+  --bar: #ffffff;
+  --today: #1f5f99;
+  --today-bg: rgba(31, 95, 153, 0.09);
+  --centiday: #7a5f2c;
+  --centiday-bg: rgba(196, 166, 114, 0.20);
+  --holiday: #9c3a66;
+  --holiday-bg: rgba(156, 58, 102, 0.07);
+  --ghol: #9a4a14;
+  --ghol-bg: rgba(154, 74, 20, 0.07);
+  --success: #1f7a4d;
+  --danger: #b42318;
+  --ring: 0 0 0 1px rgba(143, 115, 64, 0.45);
   color-scheme: light;
 }
 
@@ -81,53 +95,15 @@ body {
   margin: 0;
   font-family: var(--font);
   color: var(--text);
-  line-height: 1.45;
+  line-height: 1.5;
   min-height: 100dvh;
-  background:
-    radial-gradient(60% 45% at 12% 8%, rgba(98, 76, 170, 0.30), transparent 70%),
-    radial-gradient(55% 40% at 92% 18%, rgba(40, 92, 150, 0.22), transparent 70%),
-    radial-gradient(70% 50% at 70% 95%, rgba(150, 90, 60, 0.14), transparent 70%),
-    radial-gradient(40% 30% at 30% 60%, rgba(120, 100, 190, 0.10), transparent 70%),
-    linear-gradient(180deg, #0d1022 0%, var(--bg) 45%, var(--bg-deep) 100%);
-  background-attachment: fixed;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-wrap: pretty;
   position: relative;
 }
-/* Starfield + faint temple columns — pure CSS, very light */
-body::before, body::after {
-  content: "";
-  position: fixed; inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-body::before {
-  background-image:
-    radial-gradient(1px 1px at 20px 30px, rgba(255,245,220,.55), transparent 60%),
-    radial-gradient(1px 1px at 120px 80px, rgba(255,255,255,.35), transparent 60%),
-    radial-gradient(1.5px 1.5px at 210px 150px, rgba(241,213,142,.5), transparent 60%),
-    radial-gradient(1px 1px at 60px 190px, rgba(220,230,255,.4), transparent 60%),
-    radial-gradient(1px 1px at 170px 230px, rgba(255,255,255,.3), transparent 60%),
-    radial-gradient(1.2px 1.2px at 260px 40px, rgba(233,228,242,.45), transparent 60%);
-  background-size: 290px 270px;
-  opacity: .55;
-}
-body::after {
-  /* soft marble-cloud veil + far-off colonnade light */
-  background:
-    repeating-linear-gradient(90deg, transparent 0 78px, rgba(241,213,142,.018) 78px 80px, transparent 80px 160px),
-    radial-gradient(120% 60% at 50% 0%, rgba(255, 236, 190, 0.06), transparent 60%);
-  mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
-}
-[data-theme="light"] body {
-  background:
-    radial-gradient(60% 45% at 10% 5%, rgba(214, 190, 240, 0.45), transparent 70%),
-    radial-gradient(55% 40% at 95% 15%, rgba(190, 220, 245, 0.45), transparent 70%),
-    radial-gradient(70% 50% at 70% 100%, rgba(240, 210, 160, 0.35), transparent 70%),
-    linear-gradient(180deg, #faf6ec 0%, var(--bg) 60%, var(--bg-deep) 100%);
-  background-attachment: fixed;
-}
-[data-theme="light"] body::before { opacity: 0; }
-[data-theme="light"] body::after { opacity: .6; }
+button, input, select, textarea { font-family: inherit; }
 
 .app {
   position: relative;
@@ -402,7 +378,7 @@ body::after {
 }
 .cycle-legend span:nth-child(10) { color: var(--centiday); }
 
-/* Month grid — 3 rows × 10 */
+/* Month grid, 3 rows by 10 */
 .month-grid {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
@@ -709,7 +685,7 @@ body::after {
 }
 
 /* =========================================================
-   v18 — Three-column layout: Calendar · Captain's Log · Aretoria portal
+   v18: Three-column layout: Calendar · Captain's Log · Aretoria portal
    Mobile: stacked (calendar → log → portal). Desktop ≥1100px: three columns.
    ========================================================= */
 .tri { display: block; }
@@ -1047,7 +1023,7 @@ a.portal-link:focus-visible .portal-enter { outline: 2px solid var(--gold-bright
 }
 
 /* =========================================================
-   v20 — Ambient weather scene band (scene.js)
+   v20: Ambient weather scene band (scene.js)
    Decorative landscape above the three columns. Never overlays calendar text.
    ========================================================= */
 .scene-band {
@@ -1107,7 +1083,7 @@ a.portal-link:focus-visible .portal-enter { outline: 2px solid var(--gold-bright
 @media (min-width: 640px) { .scene-band { height: 128px; } }
 @media (min-width: 1100px) { .scene-band { height: 148px; } .scene-band .sc-caption { font-size: 1rem; left: 20px; bottom: 13px; } }
 
-/* Loops — only when motion is welcome. Reduced motion = a still frame. */
+/* Loops, only when motion is welcome. Reduced motion means a still frame. */
 @media (prefers-reduced-motion: no-preference) {
   .scene-band .sc-track { animation: sc-drift var(--sc-cloud-dur, 200s) linear infinite; }
   .scene-band .sc-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-sway 6s ease-in-out infinite alternate; }
@@ -1163,3 +1139,186 @@ a.portal-link:focus-visible .portal-enter { outline: 2px solid var(--gold-bright
 .log-paste-list { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; font-size: .8rem; }
 .log-paste-list pre { margin: 4px 0 0; white-space: pre-wrap; word-break: break-word; font: inherit; color: var(--text-muted); max-height: 9em; overflow: auto; }
 .log-paste-add b { color: var(--gold-bright); }
+
+
+/* ---------- v68: editorial restyle (navy, paper, gold, hairlines) ---------- */
+.topbar { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.topbar::after { background: var(--border); opacity: 1; }
+.brand-mark {
+  border-radius: var(--radius-ctl); background: var(--bg-elev); box-shadow: none;
+  font-family: var(--serif); color: var(--gold);
+}
+.brand-mark::after { display: none; }
+.brand h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.005em; }
+.brand .sub { font-family: var(--font); font-style: normal; font-size: 0.78rem; font-weight: 500; color: var(--gold); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.icon-btn { border-radius: var(--radius-ctl); background: transparent; border-color: var(--border); color: var(--text-secondary); }
+.icon-btn:hover { border-color: var(--gold); background: transparent; color: var(--gold); box-shadow: none; }
+.icon-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.scene-band { border-radius: var(--radius); border-color: rgba(196, 166, 114, 0.35); box-shadow: none; background: #172238; }
+.scene-band::after { display: none; }
+[data-theme="light"] .scene-band { border-color: rgba(143, 115, 64, 0.45); }
+.scene-band .sc-veil {
+  background:
+    linear-gradient(0deg, rgba(11, 17, 29, .55) 0%, transparent 38%),
+    linear-gradient(90deg, rgba(11, 17, 29, .28) 0%, transparent 12%, transparent 88%, rgba(11, 17, 29, .28) 100%);
+}
+[data-theme="light"] .scene-band .sc-veil {
+  background:
+    linear-gradient(0deg, rgba(11, 17, 29, .55) 0%, transparent 40%),
+    linear-gradient(90deg, rgba(16, 24, 40, .22) 0%, transparent 12%, transparent 88%, rgba(16, 24, 40, .22) 100%);
+}
+.scene-band .sc-caption { font-family: var(--font); font-style: normal; font-weight: 500; font-size: .86rem; letter-spacing: .01em; text-shadow: none; }
+.scene-band .sc-dot { background: #c4a672; box-shadow: none; }
+.scene-band[data-time="night"] .sc-dot { background: #d3d9e4; box-shadow: none; }
+
+.sky-strip { border-radius: var(--radius); background: var(--bg-card); border-color: var(--border); color: var(--text-secondary); }
+@media (max-width: 560px) { .sky-strip { border-radius: var(--radius); } }
+.sky-strip .sky-place { font-family: var(--serif); font-weight: 600; }
+.sky-strip .sky-temp { font-family: var(--serif); font-weight: 500; color: var(--gold); font-variant-numeric: tabular-nums; }
+.sky-strip .sky-hilo { font-variant-numeric: tabular-nums; }
+.sky-btn { border-radius: var(--radius-ctl); background: transparent; border-color: var(--btn-line); color: var(--text); font-weight: 500; min-height: 32px; }
+
+.today-banner { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: none; }
+.today-banner::before { display: none; }
+.today-banner .label, .card h2, .log-subhead, .log-kicker {
+  font-family: var(--font); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+}
+.realm-dots { display: none; }
+.today-banner .mec { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.today-banner .mec .mec-line2 { font-weight: 500; }
+.today-banner .mec span.accent { color: var(--gold); }
+.today-banner .greg { font-family: var(--font); font-size: 0.88rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.chip { border-radius: var(--radius-ctl); box-shadow: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.month-nav .title { font-family: var(--serif); font-weight: 600; letter-spacing: -0.005em; }
+.month-nav .title .year { font-family: var(--font); font-style: normal; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.02em; color: var(--gold); font-variant-numeric: tabular-nums; }
+.thread-divider { color: var(--gold); margin-top: 12px; }
+.thread-divider::before, .thread-divider::after { background: var(--border); opacity: 1; }
+
+.btn {
+  border-radius: var(--radius-ctl); background: transparent; border: 1px solid var(--btn-line); color: var(--text);
+  font-family: var(--font); font-weight: 600; letter-spacing: 0; min-height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn:hover { border-color: var(--gold); background: transparent; color: var(--gold); box-shadow: none; }
+[data-theme="light"] .btn:hover { border-color: #101828; background: #101828; color: #ffffff; }
+.btn.primary, [data-theme="light"] .btn.primary { background: #c4a672; border: 1px solid #c4a672; color: #101828; }
+.btn.primary:hover, [data-theme="light"] .btn.primary:hover { background: #d4b886; border-color: #d4b886; color: #101828; filter: none; }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.btn.ghost { background: transparent; border-color: var(--border); color: var(--text-muted); }
+.btn.xs { min-height: 36px; padding: 6px 12px; font-size: 0.78rem; font-weight: 500; }
+.btn[hidden], .icon-btn[hidden] { display: none; }
+
+.cycle-legend { font-family: var(--font); font-weight: 500; }
+.day-cell { border-radius: var(--radius-ctl); background: var(--bg-card); border-color: var(--border); }
+.day-cell:hover { box-shadow: none; border-color: var(--border-strong); }
+.day-cell.selected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.day-cell .mec-d { font-family: var(--serif); font-weight: 600; font-variant-numeric: tabular-nums; }
+.day-cell .name { font-family: var(--font); font-weight: 500; }
+.day-cell .greg { font-variant-numeric: tabular-nums; }
+.day-cell.centiday { background: var(--centiday-bg); border-color: color-mix(in srgb, var(--centiday) 55%, transparent); }
+.day-cell.today { background: var(--today-bg); border-color: var(--today); box-shadow: 0 0 0 1px var(--today) inset; }
+.day-cell.today .mec-d { color: var(--today); }
+.day-cell.today.selected, .day-cell.centiday.selected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.tri-cal .day-cell { border-radius: var(--radius-ctl); }
+
+.holiday-chip { background: var(--bg-card); border-radius: var(--radius); }
+.holiday-chip .h-title { font-family: var(--serif); }
+
+.day-detail { background: var(--bg-card); border-radius: var(--radius); color: var(--text-secondary); }
+.detail-mec { font-family: var(--serif); font-variant-numeric: tabular-nums; }
+.detail-mec .accent { color: var(--gold); }
+.detail-greg { font-variant-numeric: tabular-nums; }
+.market-notes { background: var(--bg-deep); border-radius: var(--radius-ctl); }
+
+.card { background: var(--bg-card); border-color: var(--border); border-radius: var(--radius); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.card h2 { margin-bottom: 12px; }
+.about p, .about ul, .about li { color: var(--text-body); line-height: 1.6; }
+.field label { font-family: var(--font); font-weight: 600; letter-spacing: 0.08em; }
+.field input, .field select { border-radius: var(--radius-ctl); background: var(--bg-deep); border-color: var(--border-strong); font-variant-numeric: tabular-nums; min-height: 42px; }
+.field input:focus, .field select:focus { border-color: var(--gold); box-shadow: none; outline: 2px solid var(--gold); outline-offset: 1px; }
+.result-box { border-radius: var(--radius-ctl); background: var(--bg-deep); border-color: var(--border); }
+.result-box strong { color: var(--gold); }
+.about .epoch { border-radius: var(--radius-ctl); background: var(--bg-deep); border-color: var(--border); color: var(--gold); }
+
+.tabs { background: var(--bar); backdrop-filter: none; -webkit-backdrop-filter: none; border-top: 1px solid var(--border); }
+.tabs::before { display: none; }
+.tab { border-radius: var(--radius-ctl); color: var(--text-muted); font-weight: 500; min-height: 44px; }
+.tab.active { color: var(--gold); background: transparent; font-weight: 600; }
+.tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+@media (min-width: 900px) {
+  .tabs { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bar); }
+  .tab { border-radius: var(--radius-ctl); }
+}
+
+.log-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: none; }
+.log-owner { font-family: var(--serif); letter-spacing: 0; }
+.log-weekday { font-family: var(--serif); font-weight: 600; font-variant-numeric: tabular-nums; }
+.log-meta, .log-meta .log-mec { font-variant-numeric: tabular-nums; }
+.log-settings { border-radius: var(--radius-ctl); background: var(--bg-deep); }
+.log-beliefs { border-radius: var(--radius-ctl); background: transparent; border-color: var(--border); border-left: 2px solid var(--gold); }
+.log-beliefs p { font-style: normal; font-weight: 500; color: var(--gold); }
+.log-beliefs p + p { color: var(--text-secondary); }
+.log-cue { border-radius: var(--radius-ctl); background: transparent; border-color: var(--border); }
+.log-cue-q { font-style: normal; font-weight: 500; color: var(--gold); }
+.log-sec > summary { font-family: var(--serif); font-size: .98rem; font-weight: 600; letter-spacing: 0; }
+.log-count { border-radius: var(--radius-ctl); font-variant-numeric: tabular-nums; }
+.log-subhead .log-subhead-role { font-style: normal; }
+.log-field input[type="text"], .log-field select, .log-field textarea, .log-settings input,
+.log-settings-grid input, .log-settings-grid textarea, .trk-input, .log-paste textarea {
+  border-radius: var(--radius-ctl); background: var(--bg-deep); border-color: var(--border-strong);
+}
+.log-field textarea { font-family: var(--serif); font-weight: 500; }
+.log-field input:focus, .log-field select:focus, .log-field textarea:focus, .log-settings input:focus,
+.log-settings-grid input:focus, .log-settings-grid textarea:focus, .trk-input:focus, .log-paste textarea:focus {
+  border-color: var(--gold); box-shadow: none; outline: 2px solid var(--gold); outline-offset: 1px;
+}
+.log-check { border-radius: var(--radius-ctl); }
+.trk-row, .trk-label, .trk-sub, .trk-state, .trk-input { font-variant-numeric: tabular-nums; }
+.trk-box:checked::after { border-color: #101828; }
+[data-theme="light"] .trk-box:checked::after { border-color: #ffffff; }
+.log-foot { font-variant-numeric: tabular-nums; }
+
+.portal-card, [data-theme="light"] .portal-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: none;
+  padding: 26px 20px;
+}
+.portal-card::before, .portal-card::after, .portal-frame, .portal-crest, .portal-arch { display: none; }
+.portal-title, [data-theme="light"] .portal-title {
+  margin-top: 0; font-family: var(--serif); font-weight: 600; font-size: 1.7rem; letter-spacing: 0; padding-left: 0;
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text); filter: none;
+}
+.portal-rule { margin: 10px auto; color: var(--gold); }
+.portal-rule::before, .portal-rule::after { background: color-mix(in srgb, var(--gold) 55%, transparent); }
+.portal-sub { font-family: var(--font); font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-top: 0; }
+.portal-enter { margin-top: 18px; border-radius: var(--radius-ctl); font-family: var(--font); font-weight: 600; font-size: .9rem; letter-spacing: 0; box-shadow: none; padding: 10px 24px; }
+a.portal-link:hover, a.portal-link:focus-visible { border-color: var(--gold); box-shadow: none; }
+.portal-note { font-family: var(--font); font-style: normal; font-size: .8rem; color: var(--text-muted); }
+
+/* v68: on phones the strip tightens its gaps and padding so the full place name fits beside the location button */
+@media (max-width: 560px) {
+  .sky-strip { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .sky-strip .sky-main { column-gap: 6px; }
+}
+
+.field-row { align-items: end; }
+.field-row .field { align-content: end; }
+input::placeholder, textarea::placeholder { opacity: 1; color: var(--text-muted); }
+
+/* v68: narrow phones put the location button on its own row so the full place name fits */
+@media (max-width: 389px) {
+  .brand .sub { font-size: 0.72rem; white-space: nowrap; }
+  .sky-strip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "icon main temp" "btn btn btn";
+    align-items: center;
+    row-gap: 8px;
+  }
+  .sky-strip .sky-icon { grid-area: icon; }
+  .sky-strip .sky-main { grid-area: main; }
+  .sky-strip .sky-temp { grid-area: temp; }
+  .sky-btn { grid-area: btn; justify-self: end; min-height: 40px; }
+  .sky-strip .sky-place { white-space: normal; overflow: visible; text-overflow: clip; }
+}

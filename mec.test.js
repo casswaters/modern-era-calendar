@@ -1164,5 +1164,23 @@ console.log('\n=== ambient weather scene ===\n');
   }
   assert('v67: every localStorage use in served code sits inside a try', bare.length === 0, bare.join(','));
 }
+{
+  console.log('\n--- v68: editorial restyle (Source Serif 4 and Inter, navy, paper and gold, no em dashes or tildes) ---');
+  const src = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
+  const html = src('./index.html'), css = src('./styles.css');
+  const fonts = (html.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]+"/) || [''])[0];
+  assert('index.html loads Source Serif 4 and Inter', /family=Inter:wght@400;500;600/.test(fonts) && /family=Source\+Serif\+4/.test(fonts));
+  assert('index.html no longer loads Cinzel or Cormorant', !/Cinzel|Cormorant/.test(html));
+  const root = css.slice(css.indexOf(':root {'), css.indexOf('/* Paper light variant */'));
+  const light = css.slice(css.indexOf('[data-theme="light"] {'), css.indexOf('*, *::before'));
+  assert('styles.css dark palette is navy #101828 with gold #c4a672', /--bg: #101828;/.test(root) && /--bg-elev: #172238;/.test(root) && /--bg-deep: #0b111d;/.test(root) && /--gold: #c4a672;/.test(root));
+  assert('styles.css light palette is paper #f8f8f8 with readable gold #80643a', /--bg: #f8f8f8;/.test(light) && /--gold: #80643a;/.test(light) && /--gold-bright: #80643a;/.test(light) && /--accent: #80643a;/.test(light));
+  assert('styles.css hides buttons and icon buttons marked hidden', /\.btn\[hidden\], \.icon-btn\[hidden\] \{ display: none; \}/.test(css));
+  assert('styles.css drops Cinzel, Cormorant and lavender pearl', !/Cinzel|Cormorant|b9a6e8/i.test(css));
+  assert('styles.css uses Source Serif 4 for headings and Inter for body', /--serif: "Source Serif 4"/.test(css) && /--display: "Source Serif 4"/.test(css) && /--font: Inter,/.test(css));
+  assert('no em dashes or tildes in index.html or styles.css', !/[\u2014~]/.test(html) && !/[\u2014~]/.test(css));
+  assert('theme-color meta matches the navy ground', /<meta name="theme-color" content="#101828" \/>/.test(html));
+}
+
 console.log(`\n=== Results: ${passed} passed, ${failed} failed ===\n`);
 if (failed > 0) process.exit(1);

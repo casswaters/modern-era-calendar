@@ -9,8 +9,8 @@ import {
   next_renaissance_day, renaissance_after_month,
   gregorian_day_of_year, ordinal_to_gregorian,
   holidays_on, holiday_map, market_note, is_rest_day
-} from './mec.js?v=cl67';
-import { initSky } from './weather.js?v=cl67';
+} from './mec.js?v=cl68';
+import { initSky } from './weather.js?v=cl68';
 
 const HOLIDAY_ICONS = {
   1: '🌐',
@@ -113,7 +113,7 @@ const themeToggle = document.getElementById('theme-toggle');
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute('content', t === 'light' ? '#f5f0e4' : '#0b0d1a');
+  meta?.setAttribute('content', t === 'light' ? '#f8f8f8' : '#101828');
   try { localStorage.setItem('mec-theme', t); } catch {}
 }
 {
@@ -413,7 +413,7 @@ installBtn.addEventListener('click', async () => {
 
 /* ---------- Service worker ---------- */
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=cl67').then((reg) => {
+  navigator.serviceWorker.register('./sw.js?v=cl68').then((reg) => {
     reg.update().catch(() => {});
   }).catch(() => {});
   let refreshing = false;

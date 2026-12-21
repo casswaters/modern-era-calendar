@@ -6,8 +6,8 @@
   "scope": "/modern-era-calendar/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b0d1a",
-  "theme_color": "#0b0d1a",
+  "background_color": "#101828",
+  "theme_color": "#101828",
   "icons": [
     {
       "src": "icons/favicon.svg",
