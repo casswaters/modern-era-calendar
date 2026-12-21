@@ -9,12 +9,12 @@
 import {
   format_gregorian, gregorian_day_of_year, is_leap,
   gregorian_to_mec, format_mec, add_gregorian_days
-} from './mec.js?v=cl68';
-import { readProfile, profileView, saveField, clearProfile, DEFAULTS, NAME_MAX, LABEL_MAX, TIME_MAX, SUPP_IDS, WORD_IDS, WORD_DEFAULTS, WORD_MAX, saveWord, resetWords, localProfile, takeProfile } from './profile.js?v=cl68';
-import { geocode_place, parse_home, HOME_KEY } from './weather.js?v=cl68';
-import { TRACKER, trackerStatus } from './tracker.js?v=cl68';
-import { parseNote, mergePlan, pasteDay } from './paste.js?v=cl68';
-import { DRIVE_CLIENT_ID } from './sync-config.js?v=cl68';
+} from './mec.js?v=cl69';
+import { readProfile, profileView, saveField, clearProfile, DEFAULTS, NAME_MAX, LABEL_MAX, TIME_MAX, SUPP_IDS, WORD_IDS, WORD_DEFAULTS, WORD_MAX, saveWord, resetWords, localProfile, takeProfile } from './profile.js?v=cl69';
+import { geocode_place, parse_home, HOME_KEY } from './weather.js?v=cl69';
+import { TRACKER, trackerStatus } from './tracker.js?v=cl69';
+import { parseNote, mergePlan, pasteDay } from './paste.js?v=cl69';
+import { DRIVE_CLIENT_ID } from './sync-config.js?v=cl69';
 
 const KEY_PREFIX = 'mec-log:';
 const OPEN_KEY = 'mec-log-open';
@@ -643,7 +643,7 @@ renderHome();
 
 /* ---------- Private Drive sync (v55): loaded only when sync-config.js holds a client ID ---------- */
 if (DRIVE_CLIENT_ID) {
-  import('./sync-ui.js?v=cl68').then((m) => m.start({
+  import('./sync-ui.js?v=cl69').then((m) => m.start({
     clientId: DRIVE_CLIENT_ID,
     localDoc() {
       const e = edits(), days = {};
